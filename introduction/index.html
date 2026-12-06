@@ -1,57 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Personal Profile Web Page</title>
-    <link rel="stylesheet" href="css/flexbox.css">
-    <link rel="stylesheet" href="css/css-grid.css">
+  <title>Personal Profile Web Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
 
-    <h1 id="main-title">Personal Profile Web Page</h1>
+<div class="container-fluid mt-3">
+  <h1>Personal Profile Web Page of Heley Rai Hermosado</h1>
 
-    <div class="container">
-        <div>
-            <h2 class="section-heading">1 About Me</h2>
-            <p>Hello! I am Heley Rai Hermosado.</p>
-        </div>
-
-        <div>
-            <h2 class="section-heading">2 Education / Achievements</h2>
-            <ul>
-                <li><strong>Degree:</strong> Bachelor of Science in Information Technology</li>
-                <li><strong>Institution:</strong> Asia Pacific College</li>
-            </ul>
-        </div>
-
-        <div>
-            <h2 class="section-heading">3 IT Experience</h2>
-            <p>Experienced in basic HTML, CSS, and JavaScript projects.</p>
-        </div>
-
-        <div>
-            <h2 class="section-heading">4 Hobbies &amp; Interests</h2>
-            <p>I love food hunting specifically exploring good, worthy restaurants and I am a certified matcha addict.</p>
-        </div>
-
-        <div>
-            <h2 class="section-heading">5 Goals In Life / Dream</h2>
-            <p>To achieve professional financial independence and build an enterprise-level career in cloud architecture.</p>
-        </div>
-
-        <div>
-            <h2 class="section-heading">6 Picture Gallery &amp; Links</h2>
-            <p>Repo: <a href="https://github.com/HeleyHermosado/webprog-CS251_IT253-html-lessons" target="_blank">GitHub</a></p>
-            <div class="gallery-grid">
-                <img src="pic2.jpg" alt="Gallery Photo">
-                <img src="pic3.jpg" alt="Gallery Photo">
-                <img src="pic4.jpg" alt="Gallery Photo">
-                <img src="pic5.jpg" alt="Gallery Photo">
-                <img src="pic8.JPG" alt="Gallery Photo">
-                <img src="pic12.jpg" alt="Gallery Photo">
-            </div>
-        </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-6 bg-primary text-white p-3">
+        <h2>1 of 2 About Me</h2>
+        <p>Hello! I am Heley Rai Hermosado, a BS Information Technology student at Asia Pacific College.</p>
+      </div>
+      <div class="col-sm-6 bg-dark text-white p-3">
+        <h2>2 of 2 Education / Achievements</h2>
+        <p><strong>Degree:</strong> Bachelor of Science in Information Technology</p>
+        <p><strong>Institution:</strong> Asia Pacific College</p>
+      </div>
     </div>
+  </div>
+
+  <div class="container-fluid mt-2">
+    <div class="row">
+      <div class="col-sm-4 bg-primary text-white p-3">
+        <h2>1 of 3 IT Experience</h2>
+        <p>Hands-on experience with HTML, CSS, Git/GitHub, SQL, Linux, and cloud labs.</p>
+      </div>
+      <div class="col-sm-4 bg-dark text-white p-3">
+        <h2>2 of 3 Hobbies &amp; Interests</h2>
+        <p>Food hunting at great restaurants and exploring matcha spots.</p>
+      </div>
+      <div class="col-sm-4 bg-primary text-white p-3">
+        <h2>3 of 3 Goals In Life / Dream</h2>
+        <p>Achieve financial independence and build a career in cloud architecture.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid mt-2">
+    <div class="row">
+      <div class="col-12 bg-dark text-white p-3">
+        <h2>Picture Gallery</h2>
+        <p>Repo: <a class="text-info" href="https://github.com/HeleyHermosado/webprog-CS251_IT253-html-lessons" target="_blank">GitHub</a></p>
+        <div class="d-flex flex-wrap gap-2">
+          <img src="pic2.jpg" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+          <img src="pic3.jpg" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+          <img src="pic4.jpg" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+          <img src="pic5.jpg" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+          <img src="pic8.JPG" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+          <img src="pic12.jpg" alt="Gallery Photo" class="img-thumbnail" style="max-width: 220px;">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
