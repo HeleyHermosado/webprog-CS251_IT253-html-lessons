@@ -8,5 +8,20 @@
 <h1>My First WEBPROG Heading</h1>
 <p>My first paragraph.</p>
 
+
+<section id="dom-section" style="margin: 24px 0; padding: 16px; border: 1px solid #ccc; border-radius: 6px;">
+    <h3>HTML DOM Demo</h3>
+    <p id="dom-message">Click the button below to update this text using JavaScript HTML DOM.</p>
+    <button type="button" id="dom-btn" onclick="runDomUpdate()">Update DOM</button>
+</section>
+
+<script>
+    function runDomUpdate() {
+        const msg = document.getElementById("dom-message");
+        msg.textContent = "DOM updated! Hello from Heley's personal profile page.";
+        msg.style.color = "#198754";
+        msg.style.fontWeight = "600";
+    }
+</script>
 </body>
 </html>
