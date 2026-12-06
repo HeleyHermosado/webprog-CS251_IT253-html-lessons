@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/css-grid.css">
 </head>
 <body>
+    <section id="dom-section" style="margin: 24px 0; padding: 16px; border: 1px solid #ccc; border-radius: 6px;">
+        <h3>HTML DOM Demo</h3>
+        <p id="dom-message">Click the button below to update this text using JavaScript HTML DOM.</p>
+        <button type="button" id="dom-btn" onclick="runDomUpdate()">Update DOM</button>
+    </section>
 
     <h1 id="main-title">Personal Profile Web Page</h1>
 
@@ -53,5 +58,13 @@
         </div>
     </div>
 
+    <script>
+        function runDomUpdate() {
+            const msg = document.getElementById("dom-message");
+            msg.textContent = "DOM updated! Hello from Heley's personal profile page.";
+            msg.style.color = "#198754";
+            msg.style.fontWeight = "600";
+        }
+    </script>
 </body>
 </html>
