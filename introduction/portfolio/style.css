@@ -1,0 +1,153 @@
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --bg-sidebar: #e8eff7;
+  --navy-primary: #1b365d;
+  --blue-btn: #2563eb;
+  --blue-btn-hover: #1d4ed8;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-subtle: #dbe4ee;
+}
+
+body.dark-mode {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-sidebar: #162236;
+  --navy-primary: #0b192c;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: #334155;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, #162d4d 0%, #23487a 100%);
+}
+
+/* Left Navigation Buttons */
+.nav-sidebar {
+  top: 1.5rem;
+}
+
+.btn-nav {
+  background-color: var(--blue-btn);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  border: none;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-nav:hover,
+.btn-nav.active {
+  background-color: var(--navy-primary);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Center Content Cards */
+.content-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.section-title {
+  color: #2563eb;
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+body.dark-mode .section-title {
+  color: #60a5fa;
+}
+
+/* Right Quick Profile Sidebar */
+.sidebar-card {
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-subtle);
+  top: 1.5rem;
+}
+
+.sidebar-heading {
+  color: #1e40af;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+body.dark-mode .sidebar-heading {
+  color: #93c5fd;
+}
+
+/* Lists & Badges */
+.clean-list {
+  padding-left: 1.2rem;
+}
+
+.clean-list li {
+  margin-bottom: 0.5rem;
+}
+
+.skill-badge {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.interactive-box,
+.status-box,
+.guest-entry {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Vue Gallery Thumbnails */
+.gallery-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Lightbox Modal */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 1rem;
+}
+
+.photo-modal-box {
+  max-width: 550px;
+  width: 100%;
+}
