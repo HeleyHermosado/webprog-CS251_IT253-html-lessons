@@ -1,24 +1,24 @@
-// 1. Vue.js Application & Components (Rubric #13)
+// 1. Vue.js 3 Application & Components (Rubric #13)
 const { createApp } = Vue;
 
 const app = createApp({
   data() {
     return {
       activePhoto: null,
-     photos: [
-  { src: '../pic2.jpg', caption: 'Personal Snapshot 1' },
-  { src: '../pic3.jpg', caption: 'Personal Snapshot 2' },
-  { src: '../pic4.jpg', caption: 'Personal Snapshot 3' },
-  { src: '../pic5.jpg', caption: 'Personal Snapshot 4' },
-  { src: '../pic8.JPG', caption: 'Personal Snapshot 5' },
-  { src: '../pic12.jpg', caption: 'Personal Snapshot 6' }
-],
-      entries: JSON.parse(localStorage.getItem('heley_guestbook')) || [
+      photos: [
+        { src: '../pic2.jpg', caption: 'Snapshot 01' },
+        { src: '../pic3.jpg', caption: 'Snapshot 02' },
+        { src: '../pic4.jpg', caption: 'Snapshot 03' },
+        { src: '../pic5.jpg', caption: 'Snapshot 04' },
+        { src: '../pic8.JPG', caption: 'Snapshot 05' },
+        { src: '../pic12.jpg', caption: 'Snapshot 06' }
+      ],
+      entries: JSON.parse(localStorage.getItem('heley_guestbook_v2')) || [
         {
-          name: 'Classmate Visitor',
+          name: 'Visitor',
           rating: 5,
-          favorite: 'Picture Gallery',
-          comment: 'Clean layout and great color scheme!',
+          favorite: 'Matcha & Hobbies',
+          comment: 'Love the matcha theme and clean Bento layout!',
           date: 'Dec 2026'
         }
       ]
@@ -28,9 +28,9 @@ const app = createApp({
     openPhoto(photo) {
       this.activePhoto = photo;
     },
-    addGuestbookEntry(newEntry) {
-      this.entries.unshift(newEntry);
-      localStorage.setItem('heley_guestbook', JSON.stringify(this.entries));
+    addGuestbookEntry(entry) {
+      this.entries.unshift(entry);
+      localStorage.setItem('heley_guestbook_v2', JSON.stringify(this.entries));
     }
   }
 });
@@ -42,9 +42,9 @@ app.component('picture-gallery', {
   template: `
     <div class="row g-3">
       <div class="col-6 col-md-4" v-for="(photo, idx) in photos" :key="idx">
-        <img 
-          :src="photo.src" 
-          :alt="photo.caption" 
+        <img
+          :src="photo.src"
+          :alt="photo.caption"
           class="gallery-img"
           @click="$emit('select-photo', photo)"
         >
@@ -53,14 +53,14 @@ app.component('picture-gallery', {
   `
 });
 
-// Vue Component 2: Survey / Comments / Guestbook Form
+// Vue Component 2: Guestbook & Survey Form
 app.component('guestbook-form', {
   emits: ['add-entry'],
   data() {
     return {
       name: '',
       rating: 5,
-      favorite: 'About Me',
+      favorite: 'Matcha & Hobbies',
       comment: '',
       submitted: false
     };
@@ -86,37 +86,37 @@ app.component('guestbook-form', {
   },
   template: `
     <form @submit.prevent="submitForm">
-      <div class="row g-2 mb-2">
-        <div class="col-md-6">
-          <label class="form-label small fw-semibold">Your Name</label>
-          <input v-model="name" type="text" class="form-control form-control-sm" placeholder="Enter your name" required>
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small fw-semibold">Portfolio Rating</label>
-          <select v-model.number="rating" class="form-select form-select-sm">
-            <option :value="5">5 - Excellent</option>
-            <option :value="4">4 - Very Good</option>
-            <option :value="3">3 - Good</option>
-            <option :value="2">2 - Fair</option>
-            <option :value="1">1 - Needs Work</option>
-          </select>
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small fw-semibold">Favorite Section</label>
-          <select v-model="favorite" class="form-select form-select-sm">
-            <option>About Me</option>
-            <option>IT Experience</option>
-            <option>Hobbies</option>
-            <option>Picture Gallery</option>
-          </select>
-        </div>
-      </div>
       <div class="mb-2">
-        <label class="form-label small fw-semibold">Comment / Feedback</label>
-        <textarea v-model="comment" rows="2" class="form-control form-control-sm" placeholder="Leave a message or suggestion..." required></textarea>
+        <label class="form-label small fw-semibold">Name</label>
+        <input v-model="name" type="text" class="form-control form-control-sm" placeholder="Your name" required>
       </div>
-      <button type="submit" class="btn btn-primary btn-sm">Submit Feedback</button>
-      <span v-if="submitted" class="text-success small ms-2 fw-medium">Thank you! Your message was posted.</span>
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label small fw-semibold">Rating</label>
+          <select v-model.number="rating" class="form-select form-select-sm">
+            <option :value="5">5 ★ Excellent</option>
+            <option :value="4">4 ★ Great</option>
+            <option :value="3">3 ★ Good</option>
+            <option :value="2">2 ★ Fair</option>
+            <option :value="1">1 ★ Basic</option>
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label small fw-semibold">Favorite Part</label>
+          <select v-model="favorite" class="form-select form-select-sm">
+            <option>Matcha &amp; Hobbies</option>
+            <option>Education Timeline</option>
+            <option>IT Experience</option>
+            <option>Snapshot Gallery</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Message / Matcha Recommendation</label>
+        <textarea v-model="comment" rows="3" class="form-control form-control-sm" placeholder="Write a note..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-matcha btn-sm w-100">Post to Guestbook</button>
+      <p v-if="submitted" class="text-success small mt-2 mb-0 fw-semibold">Posted to guestbook!</p>
     </form>
   `
 });
@@ -129,52 +129,53 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeBtn = document.getElementById('theme-toggle');
   themeBtn.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
-    themeBtn.textContent = document.body.classList.contains('dark-mode')
-      ? 'Toggle Light Mode'
-      : 'Toggle Dark Mode';
+    themeBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
   });
 
-  // IT Experience Interactive Selector
-  const skillSelect = document.getElementById('skill-select');
-  const skillDetail = document.getElementById('skill-detail');
-  const descriptions = {
-    web: 'Building responsive interfaces with semantic HTML, CSS grid/flexbox, and Vue.js components.',
-    cloud: 'Practicing Linux command-line administration, networking fundamentals, and cloud lab deployments.',
-    db: 'Writing relational SQL queries and managing collaborative code repositories with Git and GitHub.'
-  };
-
-  skillSelect.addEventListener('change', (e) => {
-    skillDetail.textContent = descriptions[e.target.value];
-  });
-
-  // Live Clock in Right Sidebar
+  // Live Clock in Terminal Card
   const clockEl = document.getElementById('live-clock');
-  const updateClock = () => {
-    const now = new Date();
-    clockEl.textContent = now.toLocaleString('en-PH', {
+  const tick = () => {
+    clockEl.textContent = new Date().toLocaleString('en-PH', {
       dateStyle: 'medium',
       timeStyle: 'short'
     });
   };
-  updateClock();
-  setInterval(updateClock, 1000);
+  tick();
+  setInterval(tick, 1000);
 
-  // Highlight Active Sidebar Link on Scroll
-  const navLinks = document.querySelectorAll('.btn-nav');
-  const sections = document.querySelectorAll('main section');
+  // Interactive Tech Stack Tabs
+  const stackData = {
+    frontend: {
+      heading: 'Frontend & Responsive Web',
+      desc: 'Crafting semantic HTML5, modern CSS Grid/Flexbox layouts, Bootstrap 5 interfaces, and reactive Vue.js components.',
+      tags: ['HTML5', 'CSS3', 'JavaScript ES6', 'Vue.js 3', 'Bootstrap 5']
+    },
+    cloud: {
+      heading: 'Cloud Infrastructure & Linux',
+      desc: 'Configuring virtual machines, Linux administration, container basics, and following the DevOps engineering roadmap.',
+      tags: ['Linux', 'Cloud Labs', 'Networking', 'DevOps Roadmap']
+    },
+    data: {
+      heading: 'Databases & Version Control',
+      desc: 'Designing relational database schemas, writing SQL queries, and managing feature branches via Git & GitHub.',
+      tags: ['SQL', 'Relational Schema', 'Git', 'GitHub Pages']
+    }
+  };
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach((sec) => {
-      if (window.scrollY >= sec.offsetTop - 140) {
-        current = sec.getAttribute('id');
-      }
-    });
-    navLinks.forEach((link) => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
+  const tabButtons = document.querySelectorAll('#stack-tabs .btn-stack');
+  const stackHeading = document.getElementById('stack-heading');
+  const stackDesc = document.getElementById('stack-desc');
+  const stackTags = document.getElementById('stack-tags');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const info = stackData[btn.dataset.domain];
+      stackHeading.textContent = info.heading;
+      stackDesc.textContent = info.desc;
+      stackTags.innerHTML = info.tags.map((t) => `<span class="chip">${t}</span>`).join('');
     });
   });
 });
