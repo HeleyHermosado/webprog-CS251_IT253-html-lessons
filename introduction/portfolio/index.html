@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heley Rai Hermosado — Portfolio</title>
+  <title>Heley Rai Hermosado | Portfolio</title>
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -13,271 +13,246 @@
 </head>
 <body>
 
-  <!-- Top Sticky Glass Navigation -->
-  <nav class="navbar navbar-expand-lg sticky-top top-glass-nav">
-    <div class="container">
-      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
-        <span class="brand-dot"></span>
-        <span>HRH<span class="text-matcha">.dev</span></span>
+  <!-- Clean Top Navigation Bar -->
+  <header class="site-header sticky-top">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3 gap-2">
+      <a href="#top" class="brand-wordmark text-decoration-none">
+        Heley Rai Hermosado
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#hobbies">Matcha &amp; Hobbies</a></li>
-          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
-          <li class="nav-item"><a class="nav-link" href="#guestbook">Guestbook</a></li>
-          <li class="nav-item ms-lg-2">
-            <button id="theme-toggle" class="btn btn-matcha-outline btn-sm" type="button">Dark Mode</button>
-          </li>
-        </ul>
-      </div>
+      <nav class="d-flex flex-wrap align-items-center gap-3 gap-md-4">
+        <a href="#about" class="nav-link-clean">About</a>
+        <a href="#education" class="nav-link-clean">Education</a>
+        <a href="#skills" class="nav-link-clean">Experience</a>
+        <a href="#hobbies" class="nav-link-clean">Hobbies</a>
+        <a href="#gallery" class="nav-link-clean">Gallery</a>
+        <a href="#guestbook" class="nav-link-clean">Guestbook</a>
+        <button id="theme-toggle" type="button" class="btn btn-sm btn-slate-outline">Dark Mode</button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <div id="app" class="container py-4 py-md-5">
 
-    <!-- Split Asymmetric Hero Section -->
-    <header id="top" class="hero-bento p-4 p-md-5 mb-4 rounded-4">
+    <!-- Hero Section with Crisp Terminal Card -->
+    <section id="top" class="surface-panel p-4 p-md-5 rounded-4 mb-5">
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
-          <span class="eyebrow-pill mb-3 d-inline-block">BS Information Technology • Asia Pacific College</span>
-          <h1 class="display-5 fw-800 mb-3">Heley Rai Hermosado</h1>
-          <p class="lead hero-subtext mb-4">
-            Cloud &amp; DevOps track student building reliable web interfaces, automating Linux environments, and hunting down the best ceremonial matcha.
+          <p class="eyebrow-label mb-2">BS Information Technology • Asia Pacific College</p>
+          <h1 class="display-6 fw-800 mb-3">Building practical tech &amp; savoring great matcha.</h1>
+          <p class="lead text-muted-custom mb-4">
+            I’m Heley Rai Hermosado—an IT student pursuing the DevOps roadmap, working on web and cloud labs, and exploring thoughtful food and matcha spots.
           </p>
           <div class="d-flex flex-wrap gap-2">
-            <a href="#gallery" class="btn btn-matcha px-4 py-2">Explore Gallery</a>
-            <a href="#guestbook" class="btn btn-matcha-outline px-4 py-2">Sign Guestbook</a>
-            <a href="https://github.com/HeleyHermosado/webprog-CS251_IT253-html-lessons" target="_blank" rel="noopener" class="btn btn-ghost px-3 py-2">GitHub ↗</a>
+            <a href="#gallery" class="btn btn-slate px-4 py-2">View Gallery</a>
+            <a href="#guestbook" class="btn btn-slate-outline px-4 py-2">Leave a Note</a>
+            <a href="https://github.com/HeleyHermosado/webprog-CS251_IT253-html-lessons" target="_blank" rel="noopener" class="btn btn-link text-decoration-none fw-semibold link-slate">
+              GitHub Repo ↗
+            </a>
           </div>
         </div>
 
-        <!-- Terminal Status Card -->
+        <!-- High-Contrast Terminal Widget -->
         <div class="col-lg-5">
-          <div class="terminal-card rounded-3 p-3 p-md-4">
-            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
-              <span class="term-dot bg-danger"></span>
-              <span class="term-dot bg-warning"></span>
-              <span class="term-dot bg-success"></span>
-              <span class="font-mono small text-secondary ms-2">heley@cloud-lab:~</span>
+          <div class="terminal-box rounded-3 p-3 p-md-4">
+            <div class="terminal-bar d-flex align-items-center gap-2 pb-2 mb-3">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="font-mono small terminal-muted ms-2">heley@cloud-lab:~</span>
             </div>
-            <div class="font-mono small terminal-body">
-              <p class="mb-2"><span class="text-matcha-light">$</span> whoami<br><span class="text-light">Heley Rai Hermosado (BSIT)</span></p>
-              <p class="mb-2"><span class="text-matcha-light">$</span> cat focus.txt<br><span class="text-light">Cloud Architecture • Linux • CI/CD</span></p>
-              <p class="mb-2"><span class="text-matcha-light">$</span> fuel --current<br><span class="text-light">Ceremonial Uji Matcha 🍵</span></p>
-              <p class="mb-0"><span class="text-matcha-light">$</span> date<br><span id="live-clock" class="text-info">Loading...</span></p>
+            <div class="font-mono small lh-lg">
+              <div class="mb-2">
+                <span class="term-prompt">$ whoami</span>
+                <div class="term-output">Heley Rai Hermosado (BSIT)</div>
+              </div>
+              <div class="mb-2">
+                <span class="term-prompt">$ cat focus.txt</span>
+                <div class="term-output">Cloud Architecture • Linux • CI/CD</div>
+              </div>
+              <div class="mb-2">
+                <span class="term-prompt">$ fuel --current</span>
+                <div class="term-output">Uji Matcha 🍵</div>
+              </div>
+              <div>
+                <span class="term-prompt">$ date</span>
+                <div id="live-clock" class="term-accent">Loading...</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- Bento Grid Row 1: About & Education Timeline -->
-    <div class="row g-4 mb-4">
-      
-      <!-- About & Goals -->
-      <section id="about" class="col-lg-6">
-        <div class="bento-card h-100 p-4 rounded-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="bento-title mb-0">About &amp; Vision</h2>
-            <span class="tag-pill">01 / Profile</span>
-          </div>
-          <p>
-            Hi! I’m <strong>Heley Rai Hermosado</strong>, an undergraduate Information Technology student at <strong>Asia Pacific College</strong> specializing in cloud computing and modern web systems.
+    <!-- Main Content Column (Simple, Scannable Sections) -->
+    <main class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <!-- About & Goals -->
+        <section id="about" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">01 / About Me</span>
+          <h2 class="h3 fw-bold mt-1 mb-3">About &amp; Goals</h2>
+          <p class="mb-3">
+            I am a Bachelor of Science in Information Technology student at <strong>Asia Pacific College</strong>, focusing on cloud computing, Linux systems, and web development. I like learning step by step—testing ideas, fixing snags, and keeping things clean and reliable.
           </p>
-          <p class="mb-4">
-            I enjoy turning complex infrastructure and code into clean, dependable solutions—step by step, from database design to front-end deployment.
-          </p>
-          <div class="goals-strip p-3 rounded-3">
-            <h3 class="h6 fw-bold text-matcha mb-2">Core Goals &amp; Dreams</h3>
-            <div class="row g-2 small">
-              <div class="col-sm-6">✦ Build a career in cloud architecture</div>
-              <div class="col-sm-6">✦ Achieve financial independence</div>
-              <div class="col-sm-6">✦ Master DevOps &amp; automation</div>
-              <div class="col-sm-6">✦ Travel &amp; explore global food spots</div>
+          <div class="soft-strip p-3 p-md-4 rounded-3 mt-3">
+            <h3 class="h6 fw-bold mb-2">Goals &amp; Dreams</h3>
+            <ul class="list-unstyled row g-2 small mb-0">
+              <li class="col-md-6">• Build a career in cloud architecture</li>
+              <li class="col-md-6">• Achieve financial independence</li>
+              <li class="col-md-6">• Grow steadily along the DevOps roadmap</li>
+              <li class="col-md-6">• Discover great food and matcha around the world</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">02 / Education</span>
+          <h2 class="h3 fw-bold mt-1 mb-4">Academic Background</h2>
+          <div class="timeline-list">
+            <div class="timeline-entry">
+              <div class="timeline-meta">College • Current</div>
+              <h3 class="h6 fw-bold mb-1">Asia Pacific College</h3>
+              <p class="small text-muted-custom mb-0">BS in Information Technology</p>
+            </div>
+            <div class="timeline-entry">
+              <div class="timeline-meta">Senior High School</div>
+              <h3 class="h6 fw-bold mb-1">Adamson University</h3>
+              <p class="small text-muted-custom mb-0">Senior High School</p>
+            </div>
+            <div class="timeline-entry">
+              <div class="timeline-meta">Junior High School</div>
+              <h3 class="h6 fw-bold mb-1">Bicutan Parochial School</h3>
+              <p class="small text-muted-custom mb-0">Junior High School</p>
+            </div>
+            <div class="timeline-entry mb-0">
+              <div class="timeline-meta">Elementary</div>
+              <h3 class="h6 fw-bold mb-1">Grants Apostolic Institute</h3>
+              <p class="small text-muted-custom mb-0">Elementary School</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Academic Journey Timeline -->
-      <section id="education" class="col-lg-6">
-        <div class="bento-card h-100 p-4 rounded-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="bento-title mb-0">Education Journey</h2>
-            <span class="tag-pill">02 / Academics</span>
-          </div>
-          <div class="edu-timeline">
-            <div class="edu-item">
-              <span class="edu-level">College (Current)</span>
-              <h3 class="h6 fw-bold mb-0">Asia Pacific College</h3>
-              <p class="small text-muted mb-0">Bachelor of Science in Information Technology</p>
-            </div>
-            <div class="edu-item">
-              <span class="edu-level">Senior High School</span>
-              <h3 class="h6 fw-bold mb-0">Adamson University</h3>
-              <p class="small text-muted mb-0">Senior High School Diploma</p>
-            </div>
-            <div class="edu-item">
-              <span class="edu-level">Junior High School</span>
-              <h3 class="h6 fw-bold mb-0">Bicutan Parochial School</h3>
-              <p class="small text-muted mb-0">Junior High School Completion</p>
-            </div>
-            <div class="edu-item mb-0">
-              <span class="edu-level">Elementary</span>
-              <h3 class="h6 fw-bold mb-0">Grants Apostolic Institute</h3>
-              <p class="small text-muted mb-0">Primary Education</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        <!-- IT Experience (Interactive JS Switcher) -->
+        <section id="skills" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">03 / IT Experience</span>
+          <h2 class="h3 fw-bold mt-1 mb-2">Technical Skills &amp; Labs</h2>
+          <p class="small text-muted-custom mb-3">Select a category to see what I practice:</p>
 
-    </div>
-
-    <!-- Bento Grid Row 2: IT Experience & Hobbies -->
-    <div class="row g-4 mb-4">
-
-      <!-- Interactive Tech Stack -->
-      <section id="experience" class="col-lg-6">
-        <div class="bento-card h-100 p-4 rounded-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="bento-title mb-0">IT Experience &amp; Stack</h2>
-            <span class="tag-pill">03 / Tech</span>
-          </div>
-          <p class="small text-muted mb-3">Click a domain below to inspect my coursework and lab focus:</p>
-
-          <!-- Interactive JS Tab Buttons -->
-          <div class="d-flex flex-wrap gap-2 mb-3" id="stack-tabs">
-            <button type="button" class="btn btn-stack active" data-domain="frontend">Web &amp; UI</button>
-            <button type="button" class="btn btn-stack" data-domain="cloud">Cloud &amp; Linux</button>
-            <button type="button" class="btn btn-stack" data-domain="data">Databases &amp; Git</button>
+          <div class="d-flex flex-wrap gap-2 mb-3" id="skill-buttons">
+            <button type="button" class="btn btn-sm btn-filter active" data-topic="web">Web &amp; Vue.js</button>
+            <button type="button" class="btn btn-sm btn-filter" data-topic="devops">Cloud &amp; Linux</button>
+            <button type="button" class="btn btn-sm btn-filter" data-topic="sql">SQL &amp; Git</button>
           </div>
 
-          <div id="stack-panel" class="stack-detail-box p-3 rounded-3 mb-3">
-            <h3 id="stack-heading" class="h6 fw-bold mb-1">Frontend &amp; Responsive Web</h3>
-            <p id="stack-desc" class="small mb-2">Crafting semantic HTML5, modern CSS Grid/Flexbox layouts, Bootstrap 5 interfaces, and reactive Vue.js components.</p>
-            <div id="stack-tags" class="d-flex flex-wrap gap-1">
-              <span class="chip">HTML5</span>
-              <span class="chip">CSS3</span>
-              <span class="chip">JavaScript ES6</span>
-              <span class="chip">Vue.js 3</span>
-              <span class="chip">Bootstrap 5</span>
+          <div class="soft-strip p-3 p-md-4 rounded-3">
+            <h3 id="topic-title" class="h6 fw-bold mb-1">Web Development &amp; Vue.js</h3>
+            <p id="topic-text" class="small text-muted-custom mb-3">
+              Building responsive pages using HTML5, CSS3, Bootstrap 5, JavaScript, and Vue.js components.
+            </p>
+            <div id="topic-badges" class="d-flex flex-wrap gap-2">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Vue.js 3</span>
+              <span class="skill-pill">Bootstrap 5</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Hobbies & Matcha Ritual -->
-      <section id="hobbies" class="col-lg-6">
-        <div class="bento-card h-100 p-4 rounded-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="bento-title mb-0">Beyond the Screen</h2>
-            <span class="tag-pill">04 / Hobbies</span>
-          </div>
+        <!-- Hobbies -->
+        <section id="hobbies" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">04 / Hobbies &amp; Interests</span>
+          <h2 class="h3 fw-bold mt-1 mb-3">Things I Enjoy</h2>
 
-          <div class="matcha-feature p-3 rounded-3 mb-3">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="fs-5">🍵</span>
-              <h3 class="h6 fw-bold mb-0">The Matcha Ritual</h3>
-            </div>
+          <div class="soft-strip p-3 p-md-4 rounded-3 mb-3">
+            <h3 class="h6 fw-bold mb-2">🍵 Matcha</h3>
             <p class="small mb-0">
               Enjoying the ritual of good matcha—from comparing Japanese cultivars and whisking techniques to finding the perfect balance of earthy depth and smoothness.
             </p>
           </div>
 
-          <div class="row g-2">
-            <div class="col-sm-6">
-              <div class="mini-hobby p-3 rounded-3 h-100">
-                <h4 class="h6 fw-bold mb-1">🍜 Food Hunting</h4>
-                <p class="small text-muted mb-0">Exploring hidden local restaurants, café menus, and memorable comfort dishes.</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="soft-strip p-3 rounded-3 h-100">
+                <h3 class="h6 fw-bold mb-1">🍜 Food Hunting</h3>
+                <p class="small text-muted-custom mb-0">Trying new restaurants, cafés, and comforting dishes.</p>
               </div>
             </div>
-            <div class="col-sm-6">
-              <div class="mini-hobby p-3 rounded-3 h-100">
-                <h4 class="h6 fw-bold mb-1">🎮 Gaming &amp; Fitness</h4>
-                <p class="small text-muted mb-0">Unwinding with Call of Duty: Mobile and structured strength workouts.</p>
+            <div class="col-md-6">
+              <div class="soft-strip p-3 rounded-3 h-100">
+                <h3 class="h6 fw-bold mb-1">🎮 Call of Duty: Mobile</h3>
+                <p class="small text-muted-custom mb-0">Playing matches to unwind and take a break from screen work.</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-    </div>
-
-    <!-- Vue.js Component 1: Picture Gallery -->
-    <section id="gallery" class="bento-card p-4 rounded-4 mb-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-          <h2 class="bento-title mb-1">Snapshot Gallery</h2>
-          <p class="small text-muted mb-0">Interactive Vue.js gallery component — click any photo to expand.</p>
-        </div>
-        <span class="tag-pill">05 / Vue Component</span>
-      </div>
-      <picture-gallery :photos="photos" @select-photo="openPhoto"></picture-gallery>
-    </section>
-
-    <!-- Vue.js Component 2: Guestbook & Survey -->
-    <section id="guestbook" class="bento-card p-4 rounded-4 mb-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-          <h2 class="bento-title mb-1">Visitor Guestbook &amp; Survey</h2>
-          <p class="small text-muted mb-0">Leave a note, rate the portfolio, or recommend a matcha spot!</p>
-        </div>
-        <span class="tag-pill">06 / Vue Component</span>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <guestbook-form @add-entry="addGuestbookEntry"></guestbook-form>
-        </div>
-        <div class="col-lg-7">
-          <h3 class="h6 fw-bold mb-3">Guestbook Wall ({{ entries.length }})</h3>
-          <div v-if="entries.length === 0" class="text-muted small">No entries yet.</div>
-          <div v-for="(item, index) in entries" :key="index" class="guest-card p-3 mb-2 rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <strong>{{ item.name }}</strong>
-              <span class="badge badge-matcha">{{ item.rating }} / 5 ★</span>
-            </div>
-            <p class="small mb-1">{{ item.comment }}</p>
-            <span class="text-muted" style="font-size: 0.75rem;">Favorite: {{ item.favorite }} • {{ item.date }}</span>
+        <!-- Vue.js Component 1: Picture Gallery (2nd pic removed) -->
+        <section id="gallery" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">05 / Picture Gallery</span>
+          <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-1 mb-3">
+            <h2 class="h3 fw-bold mb-0">Photo Gallery</h2>
+            <span class="small text-muted-custom">Click a photo to preview</span>
           </div>
-        </div>
-      </div>
-    </section>
+          <picture-gallery :photos="photos" @select-photo="openPhoto"></picture-gallery>
+        </section>
 
-    <!-- Footer & Resource Documentation (Rubric #6 & #12) -->
-    <footer class="bento-card p-4 rounded-4">
-      <h2 class="h6 fw-bold mb-2">Resource &amp; AI Documentation</h2>
-      <ul class="small text-muted mb-0 ps-3">
-        <li><strong>Frameworks &amp; Libraries:</strong> Bootstrap 5.3 (getbootstrap.com) for responsive grid layout; Vue.js 3 (vuejs.org) for the gallery and guestbook components.</li>
-        <li><strong>Typography:</strong> Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (fonts.google.com).</li>
-        <li><strong>AI Assistance:</strong> Google Gemini was used to assist in designing the custom Bento layout, matcha color palette, and Vue.js component logic.</li>
-      </ul>
-    </footer>
+        <!-- Vue.js Component 2: Survey / Comments / Guestbook -->
+        <section id="guestbook" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
+          <span class="section-kicker">06 / Guestbook &amp; Survey</span>
+          <h2 class="h3 fw-bold mt-1 mb-3">Visitor Feedback &amp; Guestbook</h2>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <guestbook-form @add-entry="addEntry"></guestbook-form>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h6 fw-bold mb-2">Messages ({{ entries.length }})</h3>
+              <div v-if="entries.length === 0" class="small text-muted-custom">No messages yet.</div>
+              <div v-for="(entry, i) in entries" :key="i" class="soft-strip p-3 rounded-3 mb-2">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="small">{{ entry.name }}</strong>
+                  <span class="badge badge-slate">{{ entry.rating }} / 5</span>
+                </div>
+                <p class="small mb-1">{{ entry.comment }}</p>
+                <div class="text-muted-custom" style="font-size: 0.75rem;">
+                  Fav: {{ entry.favorite }} • {{ entry.date }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resource & AI Documentation (Rubric #6 & #12) -->
+        <footer class="surface-panel p-4 rounded-4">
+          <h2 class="h6 fw-bold mb-2">Resources &amp; AI Documentation</h2>
+          <ul class="small text-muted-custom mb-0 ps-3">
+            <li><strong>Bootstrap 5.3</strong> (getbootstrap.com) &amp; <strong>Vue.js 3</strong> (vuejs.org) for layout and reactive gallery/guestbook components.</li>
+            <li><strong>Google Fonts</strong> (fonts.google.com) for Plus Jakarta Sans and JetBrains Mono.</li>
+            <li><strong>AI Assistance:</strong> Google Gemini assisted in writing and refining the layout, styles, and Vue.js components.</li>
+          </ul>
+        </footer>
+
+      </div>
+    </main>
 
     <!-- Lightbox Modal -->
-    <div v-if="activePhoto" class="photo-modal" @click.self="activePhoto = null">
-      <div class="photo-modal-box p-3 rounded-4 shadow-lg">
-        <img :src="activePhoto.src" :alt="activePhoto.caption" class="img-fluid rounded-3 mb-2">
+    <div v-if="selectedPhoto" class="lightbox-backdrop" @click.self="selectedPhoto = null">
+      <div class="lightbox-card p-3 rounded-4 shadow-lg">
+        <img :src="selectedPhoto.src" :alt="selectedPhoto.caption" class="img-fluid rounded-3 mb-2">
         <div class="d-flex justify-content-between align-items-center">
-          <span class="fw-semibold small">{{ activePhoto.caption }}</span>
-          <button type="button" class="btn btn-sm btn-matcha" @click="activePhoto = null">Close</button>
+          <span class="small fw-semibold">{{ selectedPhoto.caption }}</span>
+          <button type="button" class="btn btn-sm btn-slate" @click="selectedPhoto = null">Close</button>
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- Vue 3 CDN -->
+  <!-- Vue 3 & Bootstrap 5 JS -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <!-- Bootstrap 5 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Custom JS -->
   <script src="script.js"></script>
 </body>
 </html>
