@@ -5,14 +5,14 @@ const app = createApp({
   data() {
     return {
       activePhoto: null,
-      photos: [
-        { src: 'images/pic2.jpg', caption: 'Personal Snapshot 1' },
-        { src: 'images/pic3.jpg', caption: 'Personal Snapshot 2' },
-        { src: 'images/pic4.jpg', caption: 'Personal Snapshot 3' },
-        { src: 'images/pic5.jpg', caption: 'Personal Snapshot 4' },
-        { src: 'images/pic8.JPG', caption: 'Personal Snapshot 5' },
-        { src: 'images/pic12.jpg', caption: 'Personal Snapshot 6' }
-      ],
+     photos: [
+  { src: '../pic2.jpg', caption: 'Personal Snapshot 1' },
+  { src: '../pic3.jpg', caption: 'Personal Snapshot 2' },
+  { src: '../pic4.jpg', caption: 'Personal Snapshot 3' },
+  { src: '../pic5.jpg', caption: 'Personal Snapshot 4' },
+  { src: '../pic8.JPG', caption: 'Personal Snapshot 5' },
+  { src: '../pic12.jpg', caption: 'Personal Snapshot 6' }
+],
       entries: JSON.parse(localStorage.getItem('heley_guestbook')) || [
         {
           name: 'Classmate Visitor',
