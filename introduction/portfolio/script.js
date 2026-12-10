@@ -1,24 +1,24 @@
-// 1. Vue.js 3 Application & Components (Rubric #13)
+// 1. Vue.js 3 Components (Gallery + Guestbook/Survey)
 const { createApp } = Vue;
 
 const app = createApp({
   data() {
     return {
-      activePhoto: null,
+      selectedPhoto: null,
+      // Second photo (../pic3.jpg) removed
       photos: [
-        { src: '../pic2.jpg', caption: 'Snapshot 01' },
-        { src: '../pic3.jpg', caption: 'Snapshot 02' },
-        { src: '../pic4.jpg', caption: 'Snapshot 03' },
-        { src: '../pic5.jpg', caption: 'Snapshot 04' },
-        { src: '../pic8.JPG', caption: 'Snapshot 05' },
-        { src: '../pic12.jpg', caption: 'Snapshot 06' }
+        { src: '../pic2.jpg', caption: 'Photo 1' },
+        { src: '../pic4.jpg', caption: 'Photo 2' },
+        { src: '../pic5.jpg', caption: 'Photo 3' },
+        { src: '../pic8.JPG', caption: 'Photo 4' },
+        { src: '../pic12.jpg', caption: 'Photo 5' }
       ],
-      entries: JSON.parse(localStorage.getItem('heley_guestbook_v2')) || [
+      entries: JSON.parse(localStorage.getItem('heley_portfolio_guestbook')) || [
         {
           name: 'Visitor',
           rating: 5,
-          favorite: 'Matcha & Hobbies',
-          comment: 'Love the matcha theme and clean Bento layout!',
+          favorite: 'Hobbies',
+          comment: 'Clean layout and great slate color!',
           date: 'Dec 2026'
         }
       ]
@@ -26,11 +26,11 @@ const app = createApp({
   },
   methods: {
     openPhoto(photo) {
-      this.activePhoto = photo;
+      this.selectedPhoto = photo;
     },
-    addGuestbookEntry(entry) {
-      this.entries.unshift(entry);
-      localStorage.setItem('heley_guestbook_v2', JSON.stringify(this.entries));
+    addEntry(newEntry) {
+      this.entries.unshift(newEntry);
+      localStorage.setItem('heley_portfolio_guestbook', JSON.stringify(this.entries));
     }
   }
 });
@@ -41,11 +41,11 @@ app.component('picture-gallery', {
   emits: ['select-photo'],
   template: `
     <div class="row g-3">
-      <div class="col-6 col-md-4" v-for="(photo, idx) in photos" :key="idx">
+      <div class="col-6 col-md-4" v-for="(photo, index) in photos" :key="index">
         <img
           :src="photo.src"
           :alt="photo.caption"
-          class="gallery-img"
+          class="gallery-thumb"
           @click="$emit('select-photo', photo)"
         >
       </div>
@@ -53,20 +53,20 @@ app.component('picture-gallery', {
   `
 });
 
-// Vue Component 2: Guestbook & Survey Form
+// Vue Component 2: Survey / Comments / Guestbook Form
 app.component('guestbook-form', {
   emits: ['add-entry'],
   data() {
     return {
       name: '',
       rating: 5,
-      favorite: 'Matcha & Hobbies',
+      favorite: 'Hobbies',
       comment: '',
-      submitted: false
+      saved: false
     };
   },
   methods: {
-    submitForm() {
+    submitGuestbook() {
       if (!this.name.trim() || !this.comment.trim()) return;
 
       this.$emit('add-entry', {
@@ -80,12 +80,12 @@ app.component('guestbook-form', {
       this.name = '';
       this.comment = '';
       this.rating = 5;
-      this.submitted = true;
-      setTimeout(() => { this.submitted = false; }, 3000);
+      this.saved = true;
+      setTimeout(() => { this.saved = false; }, 2500);
     }
   },
   template: `
-    <form @submit.prevent="submitForm">
+    <form @submit.prevent="submitGuestbook">
       <div class="mb-2">
         <label class="form-label small fw-semibold">Name</label>
         <input v-model="name" type="text" class="form-control form-control-sm" placeholder="Your name" required>
@@ -94,36 +94,37 @@ app.component('guestbook-form', {
         <div class="col-6">
           <label class="form-label small fw-semibold">Rating</label>
           <select v-model.number="rating" class="form-select form-select-sm">
-            <option :value="5">5 ★ Excellent</option>
-            <option :value="4">4 ★ Great</option>
-            <option :value="3">3 ★ Good</option>
-            <option :value="2">2 ★ Fair</option>
-            <option :value="1">1 ★ Basic</option>
+            <option :value="5">5 ★</option>
+            <option :value="4">4 ★</option>
+            <option :value="3">3 ★</option>
+            <option :value="2">2 ★</option>
+            <option :value="1">1 ★</option>
           </select>
         </div>
         <div class="col-6">
-          <label class="form-label small fw-semibold">Favorite Part</label>
+          <label class="form-label small fw-semibold">Favorite Section</label>
           <select v-model="favorite" class="form-select form-select-sm">
-            <option>Matcha &amp; Hobbies</option>
-            <option>Education Timeline</option>
-            <option>IT Experience</option>
-            <option>Snapshot Gallery</option>
+            <option>About</option>
+            <option>Education</option>
+            <option>Experience</option>
+            <option>Hobbies</option>
+            <option>Gallery</option>
           </select>
         </div>
       </div>
-      <div class="mb-3">
-        <label class="form-label small fw-semibold">Message / Matcha Recommendation</label>
-        <textarea v-model="comment" rows="3" class="form-control form-control-sm" placeholder="Write a note..." required></textarea>
+      <div class="mb-2">
+        <label class="form-label small fw-semibold">Comment / Feedback</label>
+        <textarea v-model="comment" rows="3" class="form-control form-control-sm" placeholder="Write a message..." required></textarea>
       </div>
-      <button type="submit" class="btn btn-matcha btn-sm w-100">Post to Guestbook</button>
-      <p v-if="submitted" class="text-success small mt-2 mb-0 fw-semibold">Posted to guestbook!</p>
+      <button type="submit" class="btn btn-sm btn-slate">Submit</button>
+      <span v-if="saved" class="small text-success ms-2 fw-semibold">Saved!</span>
     </form>
   `
 });
 
 app.mount('#app');
 
-// 2. Vanilla JavaScript Interactivity
+// 2. Vanilla JavaScript Helpers
 document.addEventListener('DOMContentLoaded', () => {
   // Dark Mode Toggle
   const themeBtn = document.getElementById('theme-toggle');
@@ -132,50 +133,50 @@ document.addEventListener('DOMContentLoaded', () => {
     themeBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
   });
 
-  // Live Clock in Terminal Card
+  // Live Clock in Terminal
   const clockEl = document.getElementById('live-clock');
-  const tick = () => {
+  const updateClock = () => {
     clockEl.textContent = new Date().toLocaleString('en-PH', {
       dateStyle: 'medium',
       timeStyle: 'short'
     });
   };
-  tick();
-  setInterval(tick, 1000);
+  updateClock();
+  setInterval(updateClock, 1000);
 
-  // Interactive Tech Stack Tabs
-  const stackData = {
-    frontend: {
-      heading: 'Frontend & Responsive Web',
-      desc: 'Crafting semantic HTML5, modern CSS Grid/Flexbox layouts, Bootstrap 5 interfaces, and reactive Vue.js components.',
-      tags: ['HTML5', 'CSS3', 'JavaScript ES6', 'Vue.js 3', 'Bootstrap 5']
+  // Experience Filter Buttons
+  const topics = {
+    web: {
+      title: 'Web Development & Vue.js',
+      text: 'Building responsive pages using HTML5, CSS3, Bootstrap 5, JavaScript, and Vue.js components.',
+      badges: ['HTML5', 'CSS3', 'JavaScript', 'Vue.js 3', 'Bootstrap 5']
     },
-    cloud: {
-      heading: 'Cloud Infrastructure & Linux',
-      desc: 'Configuring virtual machines, Linux administration, container basics, and following the DevOps engineering roadmap.',
-      tags: ['Linux', 'Cloud Labs', 'Networking', 'DevOps Roadmap']
+    devops: {
+      title: 'Cloud Infrastructure & Linux',
+      text: 'Practicing Linux administration, virtual environments, networking, and DevOps workflows.',
+      badges: ['Linux', 'Cloud Labs', 'DevOps Roadmap', 'CLI']
     },
-    data: {
-      heading: 'Databases & Version Control',
-      desc: 'Designing relational database schemas, writing SQL queries, and managing feature branches via Git & GitHub.',
-      tags: ['SQL', 'Relational Schema', 'Git', 'GitHub Pages']
+    sql: {
+      title: 'SQL Databases & Git',
+      text: 'Designing relational database tables, writing SQL queries, and managing branches on GitHub.',
+      badges: ['SQL', 'Relational DB', 'Git', 'GitHub']
     }
   };
 
-  const tabButtons = document.querySelectorAll('#stack-tabs .btn-stack');
-  const stackHeading = document.getElementById('stack-heading');
-  const stackDesc = document.getElementById('stack-desc');
-  const stackTags = document.getElementById('stack-tags');
+  const buttons = document.querySelectorAll('#skill-buttons .btn-filter');
+  const titleEl = document.getElementById('topic-title');
+  const textEl = document.getElementById('topic-text');
+  const badgesEl = document.getElementById('topic-badges');
 
-  tabButtons.forEach((btn) => {
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      tabButtons.forEach((b) => b.classList.remove('active'));
+      buttons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const info = stackData[btn.dataset.domain];
-      stackHeading.textContent = info.heading;
-      stackDesc.textContent = info.desc;
-      stackTags.innerHTML = info.tags.map((t) => `<span class="chip">${t}</span>`).join('');
+      const data = topics[btn.dataset.topic];
+      titleEl.textContent = data.title;
+      textEl.textContent = data.text;
+      badgesEl.innerHTML = data.badges.map((b) => `<span class="skill-pill">${b}</span>`).join('');
     });
   });
 });
