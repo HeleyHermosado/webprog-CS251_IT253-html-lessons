@@ -5,7 +5,6 @@ const app = createApp({
   data() {
     return {
       selectedPhoto: null,
-      // Second photo (../pic3.jpg) removed
       photos: [
         { src: '../pic2.jpg', caption: 'Photo 1' },
         { src: '../pic4.jpg', caption: 'Photo 2' },
@@ -133,33 +132,22 @@ document.addEventListener('DOMContentLoaded', () => {
     themeBtn.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
   });
 
-  // Live Clock in Terminal
-  const clockEl = document.getElementById('live-clock');
-  const updateClock = () => {
-    clockEl.textContent = new Date().toLocaleString('en-PH', {
-      dateStyle: 'medium',
-      timeStyle: 'short'
-    });
-  };
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  // Experience Filter Buttons
+  // Experience Filter Buttons (HTML, CSS, JavaScript, SQL, Linux, GitHub only)
   const topics = {
     web: {
-      title: 'Web Development & Vue.js',
-      text: 'Building responsive pages using HTML5, CSS3, Bootstrap 5, JavaScript, and Vue.js components.',
-      badges: ['HTML5', 'CSS3', 'JavaScript', 'Vue.js 3', 'Bootstrap 5']
+      title: 'HTML, CSS & JavaScript',
+      text: 'Structuring web pages with HTML, styling layouts with CSS, and adding interactivity with JavaScript.',
+      badges: ['HTML', 'CSS', 'JavaScript']
     },
-    devops: {
-      title: 'Cloud Infrastructure & Linux',
-      text: 'Practicing Linux administration, virtual environments, networking, and DevOps workflows.',
-      badges: ['Linux', 'Cloud Labs', 'DevOps Roadmap', 'CLI']
+    systems: {
+      title: 'Linux & SQL',
+      text: 'Working with Linux environments and writing SQL queries for relational databases.',
+      badges: ['Linux', 'SQL']
     },
-    sql: {
-      title: 'SQL Databases & Git',
-      text: 'Designing relational database tables, writing SQL queries, and managing branches on GitHub.',
-      badges: ['SQL', 'Relational DB', 'Git', 'GitHub']
+    workflow: {
+      title: 'GitHub',
+      text: 'Managing code repositories, branches, and commits on GitHub.',
+      badges: ['GitHub']
     }
   };
 
