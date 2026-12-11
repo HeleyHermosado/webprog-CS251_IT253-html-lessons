@@ -33,14 +33,16 @@
 
   <div id="app" class="container py-4 py-md-5">
 
-    <!-- Hero Section with Crisp Terminal Card -->
-    <section id="top" class="surface-panel p-4 p-md-5 rounded-4 mb-5">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
+    <!-- Main Content Column -->
+    <main class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <!-- Hero Section -->
+        <section id="top" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
           <p class="eyebrow-label mb-2">BS Information Technology • Asia Pacific College</p>
           <h1 class="display-6 fw-800 mb-3">Heley Rai Hermosado</h1>
           <p class="lead text-muted-custom mb-4">
-            An IT student pursuing the DevOps roadmap—focused on building clean web interfaces, exploring cloud infrastructure, and solving technical problems step by step.
+            An IT student focused on building clean web pages, learning step by step, and exploring cloud and systems fundamentals.
           </p>
           <div class="d-flex flex-wrap gap-2">
             <a href="#gallery" class="btn btn-slate px-4 py-2">View Gallery</a>
@@ -49,57 +51,21 @@
               GitHub Repo ↗
             </a>
           </div>
-        </div>
-
-        <!-- High-Contrast Terminal Widget -->
-        <div class="col-lg-5">
-          <div class="terminal-box rounded-3 p-3 p-md-4">
-            <div class="terminal-bar d-flex align-items-center gap-2 pb-2 mb-3">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-              <span class="font-mono small terminal-muted ms-2">heley@cloud-lab:~</span>
-            </div>
-            <div class="font-mono small lh-lg">
-              <div class="mb-2">
-                <span class="term-prompt">$ whoami</span>
-                <div class="term-output">Heley Rai Hermosado (BSIT)</div>
-              </div>
-              <div class="mb-2">
-                <span class="term-prompt">$ cat focus.txt</span>
-                <div class="term-output">Cloud Architecture • Linux</div>
-              </div>
-              <div class="mb-2">
-                <span class="term-prompt">$ git status</span>
-                <div class="term-output">On branch main — building portfolio</div>
-              </div>
-              <div>
-                <span class="term-prompt">$ date</span>
-                <div id="live-clock" class="term-accent">Loading...</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Content Column (Simple, Scannable Sections) -->
-    <main class="row justify-content-center">
-      <div class="col-lg-10">
+        </section>
 
         <!-- About & Goals -->
         <section id="about" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
           <span class="section-kicker">01 / About Me</span>
           <h2 class="h3 fw-bold mt-1 mb-3">About &amp; Goals</h2>
           <p class="mb-3">
-            I am a Bachelor of Science in Information Technology student at <strong>Asia Pacific College</strong>, focusing on cloud computing, Linux systems, and web development. I like learning step by step—testing ideas, fixing snags, and keeping things clean and reliable.
+            I am a Bachelor of Science in Information Technology student at <strong>Asia Pacific College</strong>, building foundational skills across web pages, databases, Linux, and version control. I like learning step by step—testing ideas, fixing snags, and keeping things clean and reliable.
           </p>
           <div class="soft-strip p-3 p-md-4 rounded-3 mt-3">
             <h3 class="h6 fw-bold mb-2">Goals &amp; Dreams</h3>
             <ul class="list-unstyled row g-2 small mb-0">
               <li class="col-md-6">• Build a career in cloud architecture</li>
               <li class="col-md-6">• Achieve financial independence</li>
-              <li class="col-md-6">• Grow steadily along the DevOps roadmap</li>
+              <li class="col-md-6">• Grow steadily in IT and systems</li>
               <li class="col-md-6">• Discover great food and matcha around the world</li>
             </ul>
           </div>
@@ -135,27 +101,25 @@
 
         <!-- IT Experience (Interactive JS Switcher) -->
         <section id="skills" class="surface-panel p-4 p-md-5 rounded-4 mb-4">
-          <span class="section-kicker">03 / IT Experience</span>
-          <h2 class="h3 fw-bold mt-1 mb-2">Technical Skills &amp; Labs</h2>
-          <p class="small text-muted-custom mb-3">Select a category to see what I practice:</p>
+          <span class="section-kicker">03 / Tech Skills</span>
+          <h2 class="h3 fw-bold mt-1 mb-2">Technical Skills</h2>
+          <p class="small text-muted-custom mb-3">Select a category to view my current skills:</p>
 
           <div class="d-flex flex-wrap gap-2 mb-3" id="skill-buttons">
-            <button type="button" class="btn btn-sm btn-filter active" data-topic="web">Web &amp; Vue.js</button>
-            <button type="button" class="btn btn-sm btn-filter" data-topic="devops">Cloud &amp; Linux</button>
-            <button type="button" class="btn btn-sm btn-filter" data-topic="sql">SQL &amp; Git</button>
+            <button type="button" class="btn btn-sm btn-filter active" data-topic="web">Web &amp; Scripts</button>
+            <button type="button" class="btn btn-sm btn-filter" data-topic="systems">Linux &amp; SQL</button>
+            <button type="button" class="btn btn-sm btn-filter" data-topic="workflow">GitHub</button>
           </div>
 
           <div class="soft-strip p-3 p-md-4 rounded-3">
-            <h3 id="topic-title" class="h6 fw-bold mb-1">Web Development &amp; Vue.js</h3>
+            <h3 id="topic-title" class="h6 fw-bold mb-1">HTML, CSS &amp; JavaScript</h3>
             <p id="topic-text" class="small text-muted-custom mb-3">
-              Building responsive pages using HTML5, CSS3, Bootstrap 5, JavaScript, and Vue.js components.
+              Structuring web pages with HTML, styling layouts with CSS, and adding interactivity with JavaScript.
             </p>
             <div id="topic-badges" class="d-flex flex-wrap gap-2">
-              <span class="skill-pill">HTML5</span>
-              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
               <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">Vue.js 3</span>
-              <span class="skill-pill">Bootstrap 5</span>
             </div>
           </div>
         </section>
@@ -224,7 +188,7 @@
           </div>
         </section>
 
-        <!-- Resource & AI Documentation (Rubric #6 & #12) -->
+        <!-- Resource & AI Documentation -->
         <footer class="surface-panel p-4 rounded-4">
           <h2 class="h6 fw-bold mb-2">Resources &amp; AI Documentation</h2>
           <ul class="small text-muted-custom mb-0 ps-3">
